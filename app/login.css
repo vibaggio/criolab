@@ -1,0 +1,35 @@
+.authScene{display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 22% 24%,#e3eeff,#f2f6fc 65%);overflow:auto}
+.authCard{display:grid;grid-template-columns:1fr 1fr;background:white;box-shadow:0 20px 60px #20375a14;border:1px solid #dce5f1;border-radius:26px;overflow:hidden;max-width:956px;width:100%}
+.authImage{min-width:0;display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate;background:linear-gradient(145deg,#f3f8ff,#d1e3fc);flex-wrap:nowrap}
+.authImage .machine{width:29%;flex:none}
+.authInfo{padding:clamp(30px,4vw,62px)}
+.authInfo .brand,.authInfo small,.closed,.check{display:flex;align-items:center}
+.authInfo .brand{margin-bottom:50px}
+.authInfo h1{font-size:clamp(1.6rem,2.2vw,2.2rem)}
+.authInfo p{line-height:1.55;color:#526984;margin-top:12px}
+.closed{margin:30px 0;gap:12px;padding:17px;background:#eff5ff;border-radius:13px;align-items:flex-start;color:#1748a0;font-size:.95rem}
+.closed p{font-size:.91rem;margin-top:5px}
+.authInfo small{gap:8px;margin-top:30px}
+.authInfo form{padding:12px 0 0}
+.authInfo form input,.authInfo form button{height:46px}
+.authInfo .check{gap:12px;flex-wrap:wrap}
+.authInfo .check p{width:100%}
+.authScene .floor{mask-image:linear-gradient(transparent 25%,black 76%)}
+@media(max-width:720px){
+.authScene{padding:14px}
+.authCard{max-width:440px;grid-template-columns:1fr;border-radius:19px}
+.authInfo{padding:24px}
+.authInfo .brand{margin-bottom:22px}
+.authImage{height:clamp(135px,25dvh,240px)}
+.authImage .machine{width:25%;max-width:11dvh}
+.authInfo small{margin-top:18px}
+.closed{margin:18px 0}
+}
+header>.signout{margin-left:-10px}
+@media(max-width:620px){header>.signout{width:29px;margin-left:0}}
+@media(max-width:410px){header .brand{font-size:0;gap:0}}
+[data-access=viewer] .add,[data-access=viewer] aside .primary,[data-access=viewer] aside .secondary,
+[data-access=viewer] .empty .primary,[data-access=viewer] .well:not(.filled) svg,
+main:not([data-access=admin]) aside .asideHead button,
+[data-access=intern] aside .danger,[data-access=viewer] aside .danger {display:none}
+[data-access=viewer] .well:not(.filled){pointer-events:none}
