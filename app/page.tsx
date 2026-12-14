@@ -1,3 +1,4 @@
+import Team from './Team'
 import {inventory,change,history,type EventRow,type Snapshot} from './access'
 import {LogOut} from 'lucide-react'
 import {useState,useEffect,useRef} from 'react'
@@ -155,6 +156,7 @@ export default function Page({start,logout}:{start:Snapshot,logout:()=>void}){
  {inv?<section className="inventory"><div className="asideHead"><h1>Inventário</h1><button className="secondary" onClick={()=>download(d)}><Download/>Exportar CSV</button></div>
  <div className="backup"><button className="secondary" disabled={rev<0||busy} onClick={backup}>Baixar backup JSON</button>
  <button className="secondary" disabled={busy} onClick={async()=>{await read();V(true)}}>Atualizar</button>
+ {role==='admin'&&<Team/>}
  {canReview&&<button className="secondary" onClick={review}>{events?'Fechar histórico':'Histórico'}</button>}
  {role==='admin'&&rev===0&&<><input hidden type="file" accept=".json,.txt,application/json" ref={file} onChange={restore}/><button className="secondary" disabled={busy} onClick={()=>file.current?.click()}>Importar backup JSON</button></>}</div>
  {events&&<section className="panel"><h2 style={{marginTop:12}}>Alterações recentes</h2>

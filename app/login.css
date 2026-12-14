@@ -33,3 +33,7 @@ header>.signout{margin-left:-10px}
 main:not([data-access=admin]) aside .asideHead button,
 [data-access=intern] aside .danger,[data-access=viewer] aside .danger {display:none}
 [data-access=viewer] .well:not(.filled){pointer-events:none}
+.teamRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #e4edf5}
+.teamRow>span{flex:1;min-width:135px;overflow-wrap:anywhere}
+.teamRow button{color:#175cc6}
+.teamRow .danger{color:#bb3142;height:33px;padding:0 4px}

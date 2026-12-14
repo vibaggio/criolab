@@ -17,6 +17,8 @@ function App(){
   const [attempt,retry]=useState(0)
   useEffect(()=>{
     if(!client)return
+    const hash=new URLSearchParams(window.location.hash.slice(1))
+    if(hash.has('error')||hash.has('error_code'))notify('O link não é válido ou expirou. Solicite outro link.')
     const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{
       setAccount(session?.user.id??null)
       if(!session)show(null)
@@ -42,8 +44,8 @@ function App(){
     const email=String(new FormData(e.currentTarget).get('email')).trim()
     wait(true)
     try{
-      const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:new URL(base,window.location.origin).href}})
-      notify(error?.status===429?'Aguarde um pouco antes de solicitar outro link.':'Se o e-mail estiver autorizado, você receberá um link para entrar. Confira também o spam.')
+      const {error}=await client.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:new URL(base,window.location.origin).href}})
+      notify(error && (error.status===0 || error.code==='unexpected_failure' || error.code==='email_address_not_authorized' || (error.status??0)>=500) ? 'Não foi possível enviar o link. Verifique com o administrador se o endereço está autorizado e o e-mail está configurado.' :error?.status===429?'Aguarde um pouco antes de solicitar outro link.':'Se o e-mail estiver autorizado, você receberá um link para entrar. Confira também o spam.')
     }catch{notify('Confira a conexão e tente novamente.')}
     finally{wait(false)}
   }
